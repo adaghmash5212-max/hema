@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذ ابراهيم حسن سعد - الدراسات الاجتماعية والتاريخ</title>
+    <style>
+         :root {
+            --primary-color: #5c3a21;
+            --secondary-color: #c6ac8f;
+            --accent-color: #8c5e3c;
+            --bg-color: #f4ebd0;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: #f4ebd0;
+            text-align: center;
+            padding: 25px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .bio-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            border-right: 6px solid var(--primary-color);
+        }
+        
+        .bio-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bio-text h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .bio-text p {
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            background-color: #e0d4be;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: #f4ebd0;
+        }
+        
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fffdf9;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        button.btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        
+        button.btn-submit:hover {
+            background-color: var(--primary-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table,
+        th,
+        td {
+            border: 1px solid var(--secondary-color);
+        }
+        
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .teacher-auth {
+            max-width: 400px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 8px;
+            background: #fffdf9;
+        }
+        
+        .result-card {
+            background: #fcf8f2;
+            border-right: 5px solid var(--accent-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        
+        .control-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .control-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .add-student-box {
+            background: #fcf8f2;
+            border: 1px dashed var(--accent-color);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+        }
+        
+        .settings-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .btn-change-pass {
+            background: #d90429;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .bio-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .tabs,
+            .control-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>منصة الأستاذ ابراهيم حسن سعد</h1>
+        <p>بوابة التفوق في الدراسات الاجتماعية، الجغرافيا، والتاريخ</p>
+    </header>
+
+    <div class="container">
+
+        <div class="bio-section">
+            <img src="hema.jpeg" alt="الأستاذ ابراهيم حسن سعد" class="bio-img" onerror="this.src='https://via.placeholder.com/180/5c3a21/ffffff?text=%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85+%D8%AD%D8%B3%D9%86'">
+            <div class="bio-text">
+                <h2>الأستاذ : ابراهيم حسن سعد</h2>
+                <p><strong>التخصص:</strong> خبير ومستشار في مناهج الدراسات الاجتماعية والتاريخ لأكثر من 20 عاماً.</p>
+                <p><strong>الدرجة العلمية:</strong> حاصل على أعلى الشهادات في طرق تدريس التاريخ الحديث وتطوير المناهج التعليمية.</p>
+                <p><strong>الرؤية التعليمية:</strong> متخصص في تبسيط مواد الجغرافيا والتاريخ، وتنمية المهارات الفكرية والتحليلية لدى الطلاب لتأهيلهم للتفوق من الصف الرابع الابتدائي وحتى الثالث الثانوي.</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('student-view')">📊 عرض درجاتي وتقاريري (للطالب)</button>
+            <button class="tab-btn" onclick="openTab('teacher-dash')">🔐 لوحة تحكم المدرس</button>
+        </div>
+
+        <div id="student-view" class="tab-content active">
+            <h2>🔍 استعلام عن التقرير الشامل بالاسم</h2>
+            <div class="form-group">
+                <label>اكتب اسمك الثلاثي أو الرباعي كما هو مسجل في الكشف لمشاهدة درجاتك، غيابك، وموقف المصاريف:</label>
+                <input type="text" id="searchName" placeholder="مثال: أحمد محمد علي حسن">
+            </div>
+            <button onclick="searchStudentGrade()" class="btn-submit">عرض تقرير الأداء المالي والتعليمي</button>
+            <div id="studentResultArea"></div>
+        </div>
+
+        <div id="teacher-dash" class="tab-content">
+
+            <div id="authArea" class="teacher-auth">
+                <h2>قفل الأمان | الأستاذ فقط</h2>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">برجاء إدخال كلمة المرور السرية لإدارة شؤون الطلاب ورصد البيانات</p>
+                <div class="form-group">
+                    <input type="password" id="teacherPass" placeholder="أدخل كلمة المرور">
+                </div>
+                <button onclick="checkPassword()" class="btn-submit">تسجيل الدخول الآمن</button>
+            </div>
+
+            <div id="teacherContent" style="display: none;">
+                <div class="settings-bar">
+                    <h2>لوحة الإشراف والمتابعة - مساعدي أ. ابراهيم حسن سعد</h2>
+                    <button onclick="changeSystemPassword()" class="btn-change-pass">⚙️ تعديل كلمة المرور</button>
+                </div>
+
+                <div class="add-student-box">
+                    <h3 style="margin-top:0; color:var(--primary-color);">📐 تسجيل طالب جديد في المجموعات:</h3>
+                    <div class="control-row" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label>اسم الطالب بالكامل:</label>
+                            <input type="text" id="newStudentName" placeholder="اكتب اسم الطالب الجديد">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم تليفون ولي الأمر:</label>
+                            <input type="tel" id="newStudentPhone" placeholder="مثال: 01012345678">
+                        </div>
+                        <div class="form-group">
+                            <label>الصف الدراسي:</label>
+                            <select id="newStudentGrade">
+                                <option value="">-- اختر الصف الدراسي --</option>
+                                <optgroup label="المرحلة الابتدائية (دراسات)">
+                                    <option value="4-elem">الرابع الابتدائي</option>
+                                    <option value="5-elem">الخامس الابتدائي</option>
+                                    <option value="6-elem">السادس الابتدائي</option>
+                                </optgroup>
+                                <optgroup label="المرحلة الإعدادية (دراسات)">
+                                    <option value="1-prep">الأول الإعدادي</option>
+                                    <option value="2-prep">الثاني الإعدادي</option>
+                                    <option value="3-prep">الثالث الإعدادي</option>
+                                </optgroup>
+                                <optgroup label="المرحلة الثانوية (تاريخ/جغرافيا)">
+                                    <option value="1-sec">الأول الثانوي</option>
+                                    <option value="2-sec">الثاني الثانوي</option>
+                                    <option value="3-sec">الثالث الثانوي</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div style="flex:0.5; min-width:150px; margin-bottom: 20px;">
+                            <button onclick="addStudentByTeacher()" class="btn-submit" style="background: var(--primary-color);">حفظ وتسكين الطالب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--secondary-color); margin: 25px 0;">
+
+                <div class="control-row">
+                    <div class="form-group">
+                        <label>تصفية بحسب الصف الدراسي:</label>
+                        <select id="filterGrade" onchange="loadStudentsByGrade()">
+                            <option value="">-- اختر الصف التعليمي --</option>
+                            <optgroup label="المرحلة الابتدائية">
+                                <option value="4-elem">الرابع الابتدائي</option>
+                                <option value="5-elem">الخامس الابتدائي</option>
+                                <option value="6-elem">السادس الابتدائي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الإعدادية">
+                                <option value="1-prep">الأول الإعدادي</option>
+                                <option value="2-prep">الثاني الإعدادي</option>
+                                <option value="3-prep">الثالث الإعدادي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الثانوية">
+                                <option value="1-sec">الأول الثانوي</option>
+                                <option value="2-sec">الثاني الثانوي</option>
+                                <option value="3-sec">الثالث الثانوي</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>اختر الشهر المراد رصده:</label>
+                        <select id="filterMonth" onchange="loadStudentsByGrade()">
+                            <option value="أكتوبر">شهر 10 (أكتوبر)</option>
+                            <option value="نوفمبر">شهر 11 (نوفمبر)</option>
+                            <option value="ديسمبر">شهر 12 (ديسمبر)</option>
+                            <option value="يناير">شهر 1 (يناير)</option>
+                            <option value="فبراير">شهر 2 (فبراير)</option>
+                            <option value="مارس">شهر 3 (مارس)</option>
+                            <option value="أبريل">شهر 4 (أبريل)</option>
+                            <option value="مايو">شهر 5 (مايو)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>الدرجة العلمية</th>
+                            <th>عدد أيام الغياب</th>
+                            <th>المصاريف الشهرية</th>
+                            <th>ملاحظات وتوجيهات المنصة</th>
+                            <th>تثبيت الشهر</th>
+                            <th>التواصل</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="8">برجاء تحديد الصف الدراسي لعرض القوائم وبدء الرصد والمتابعة.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            if (window.event && window.event.currentTarget) {
+                window.event.currentTarget.classList.add('active');
+            }
+        }
+
+        function checkPassword() {
+            const inputPass = document.getElementById('teacherPass').value;
+            const savedPass = localStorage.getItem('platform_ibrahim_password') || "ibrahim2026";
+
+            if (inputPass === savedPass) {
+                document.getElementById('authArea').style.display = 'none';
+                document.getElementById('teacherContent').style.display = 'block';
+            } else {
+                alert("تنبيه: الكود السري خاطئ! هذا القسم مخصص لإدارة الأستاذ ابراهيم حسن سعد فقط.");
+            }
+        }
+
+        function changeSystemPassword() {
+            const newPass = prompt("أدخل كلمة المرور الجديدة التي ترغب في تعيينها للمنصة:");
+            if (newPass && newPass.trim() !== "") {
+                localStorage.setItem('platform_ibrahim_password', newPass.trim());
+                alert("تم تحديث كلمة المرور بنجاح! يرجى استخدامها في المرات القادمة.");
+            } else if (newPass !== null) {
+                alert("خطأ: لا يمكن تعيين كلمة مرور فارغة.");
+            }
+        }
+
+        let students = JSON.parse(localStorage.getItem('students_history_ibrahim_data')) || [];
+        const scholasticMonths = ["أكتوبر", "نوفمبر", "ديسمبر", "يناير", "فبراير", "مارس", "أبريل", "مايو"];
+
+        function getGradeText(gradeCode) {
+            const grades = {
+                "4-elem": "الرابع الابتدائي (دراسات)",
+                "5-elem": "الخامس الابتدائي (دراسات)",
+                "6-elem": "السادس الابتدائي (دراسات)",
+                "1-prep": "الأول الإعدادي (دراسات)",
+                "2-prep": "الثاني الإعدادي (دراسات)",
+                "3-prep": "الثالث الإعدادي (دراسات)",
+                "1-sec": "الأول الثانوي (تاريخ وعالم قديم)",
+                "2-sec": "الثاني الثانوي (تاريخ إسلامي ومصر)",
+                "3-sec": "الثالث الثانوي (تاريخ حديث ومعاصر)"
+            };
+            return grades[gradeCode] || gradeCode;
+        }
+
+        function getSubjectName(gradeCode) {
+            if (gradeCode.includes('elem') || gradeCode.includes('prep')) {
+                return "الدراسات الاجتماعية";
+            }
+            return "التاريخ";
+        }
+
+        function addStudentByTeacher() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const phone = document.getElementById('newStudentPhone').value.trim();
+            const grade = document.getElementById('newStudentGrade').value;
+
+            if (!name || !grade || !phone) {
+                alert("برجاء إدخال اسم الطالب، رقم هاتف ولي الأمر، واختيار الصف الدراسي!");
+                return;
+            }
+
+            if (students.find(s => s.name === name)) {
+                alert("هذا الطالب مسجل مسبقاً في القوائم!");
+                return;
+            }
+
+            let initialMonthsData = {};
+            scholasticMonths.forEach(m => {
+                initialMonthsData[m] = {
+                    score: "لم ترصد",
+                    attendance: "0",
+                    fees: "غير مدفوع",
+                    feedback: "في انتظار التقييم"
+                };
+            });
+
+            students.push({
+                name: name,
+                phone: phone,
+                grade: grade,
+                monthsData: initialMonthsData
+            });
+
+            localStorage.setItem('students_history_ibrahim_data', JSON.stringify(students));
+            alert("تم إدراج الطالب (" + name + ") بنجاح في قوائم الأستاذ ابراهيم حسن سعد.");
+            document.getElementById('newStudentName').value = "";
+            document.getElementById('newStudentPhone').value = "";
+
+            if (document.getElementById('filterGrade').value === grade) {
+                loadStudentsByGrade();
+            }
+        }
+
+        function deleteStudent(studentName) {
+            if (confirm(`هل أنت متأكد تماماً من حذف الطالب (${studentName}) من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.`)) {
+                students = students.filter(s => s.name !== studentName);
+                localStorage.setItem('students_history_ibrahim_data', JSON.stringify(students));
+                loadStudentsByGrade();
+            }
+        }
+
+        function loadStudentsByGrade() {
+            const selectedGrade = document.getElementById('filterGrade').value;
+            const selectedMonth = document.getElementById('filterMonth').value;
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = "";
+
+            if (!selectedGrade) {
+                tbody.innerHTML = `<tr><td colspan="8">برجاء اختيار الصف المطلوب من الأعلى لعرض القوائم النشطة.</td></tr>`;
+                return;
+            }
+
+            const filtered = students.filter(s => s.grade === selectedGrade);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8">لا يوجد طلاب مسجلين في هذا الصف التعليمي حتى الآن.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(student => {
+                if (!student.monthsData) student.monthsData = {};
+                if (!student.monthsData[selectedMonth]) {
+                    student.monthsData[selectedMonth] = {
+                        score: "لم ترصد",
+                        attendance: "0",
+                        fees: "غير مدفوع",
+                        feedback: "في انتظار التقييم"
+                    };
+                }
+
+                const currentMonthData = student.monthsData[selectedMonth];
+                const cleanId = student.name.replace(/\s+/g, '_');
+                const studentPhone = student.phone || "";
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold; color: var(--primary-color); text-align:right;">${student.name}</td>
+                        <td><input type="text" id="score-${cleanId}" value="${currentMonthData.score || 'لم ترصد'}" style="width:90px; text-align:center; font-weight:bold;"></td>
+                        <td><input type="text" id="attendance-${cleanId}" value="${currentMonthData.attendance || '0'}" style="width:70px; text-align:center;"></td>
+                        <td>
+                            <select id="fees-${cleanId}" style="width:110px; padding:6px;">
+                                <option value="مدفوع" ${currentMonthData.fees === 'مدفوع' ? 'selected' : ''}>مدفوع ✔</option>
+                                <option value="غير مدفوع" ${currentMonthData.fees === 'غير مدفوع' ? 'selected' : ''}>غير مدفوع ❌</option>
+                                <option value="إعفاء" ${currentMonthData.fees === 'إعفاء' ? 'selected' : ''}>إعفاء 🌟</option>
+                            </select>
+                        </td>
+                        <td><input type="text" id="feed-${cleanId}" value="${currentMonthData.feedback || 'في انتظار التقييم'}"></td>
+                        <td><button onclick="saveGrade('${student.name}', '${selectedMonth}')" style="background:var(--accent-color); color:white; border:none; padding:8px 16px; cursor:pointer; border-radius:5px; font-weight:bold;">حفظ</button></td>
+                        <td><button onclick="sendToWhatsApp('${student.name}', '${studentPhone}', '${selectedMonth}')" class="btn-whatsapp">رسالة لولي الأمر 💬</button></td>
+                        <td><button onclick="deleteStudent('${student.name}')" style="background:#e63946; color:white; border:none; padding:6px 12px; cursor:pointer; border-radius:5px; font-size:12px;">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveGrade(studentName, month) {
+            const cleanId = studentName.replace(/\s+/g, '_');
+            const scoreVal = document.getElementById(`score-${cleanId}`).value;
+            const attendanceVal = document.getElementById(`attendance-${cleanId}`).value;
+            const feesVal = document.getElementById(`fees-${cleanId}`).value;
+            const feedVal = document.getElementById(`feed-${cleanId}`).value;
+
+            let student = students.find(s => s.name === studentName);
+            if (student) {
+                if (!student.monthsData) student.monthsData = {};
+                student.monthsData[month] = {
+                    score: scoreVal,
+                    attendance: attendanceVal,
+                    fees: feesVal,
+                    feedback: feedVal
+                };
+                localStorage.setItem('students_history_ibrahim_data', JSON.stringify(students));
+                alert(`تم حفظ بيانات الطالب (${studentName}) لشهر ${month} بنجاح.`);
+            }
+        }
+
+        function sendToWhatsApp(studentName, phone, month) {
+            if (!phone) {
+                alert("خطأ: لم يتم تسجيل رقم تليفون لولي أمر هذا الطالب!");
+                return;
+            }
+
+            let student = students.find(s => s.name === studentName);
+            const sub = getSubjectName(student.grade);
+
+            const cleanId = studentName.replace(/\s+/g, '_');
+            const scoreVal = document.getElementById(`score-${cleanId}`).value;
+            const attendanceVal = document.getElementById(`attendance-${cleanId}`).value;
+            const feesVal = document.getElementById(`fees-${cleanId}`).value;
+            const feedVal = document.getElementById(`feed-${cleanId}`).value;
+
+            let message = `السلام عليكم ورحمة الله وبركاته، مع حضرتك منصة الأستاذ ابراهيم حسن سعد 📜\n\n`;
+            message += `إليك تقرير الأداء الشامل الخاص بالطالب: *${studentName}*\n`;
+            message += `عن شهر: *${month}*\n`;
+            message += `──────────────────\n`;
+            message += `📊 درجة اختبار ${sub}: *${scoreVal}*\n`;
+            message += `⏳ غياب الطالب هذا الشهر: *${attendanceVal} أيام*\n`;
+            message += `💰 موقف مصاريف الشهر: *${feesVal}*\n`;
+            message += `📝 ملاحظة وتوجيه أ. ابراهيم حسن سعد: _${feedVal}_\n`;
+            message += `──────────────────\n`;
+            message += `نشكركم على حسن المتابعة ونأمل دوماً تقديم الأفضل لأبطالنا للتفوق والتميز 🌟.`;
+
+            const encodedMessage = encodeURIComponent(message);
+
+            let formattedPhone = phone;
+            if (formattedPhone.startsWith('0')) {
+                formattedPhone = '20' + formattedPhone.substring(1);
+            }
+
+            const whatsappUrl = `https://wa.me/${formattedPhone}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function searchStudentGrade() {
+            const searchName = document.getElementById('searchName').value.trim();
+            const resultArea = document.getElementById('studentResultArea');
+            resultArea.innerHTML = "";
+
+            if (!searchName) {
+                resultArea.innerHTML = `<p style="color:#e63946; margin-top:15px; font-weight:bold;">⚠️ فضلاً، أدخل الاسم كاملاً أولاً لإجراء عملية البحث.</p>`;
+                return;
+            }
+
+            const student = students.find(s => s.name === searchName);
+
+            if (student) {
+                let monthsRows = "";
+                const sub = getSubjectName(student.grade);
+
+                scholasticMonths.forEach(m => {
+                    const data = (student.monthsData && student.monthsData[m]) ? student.monthsData[m] : {
+                        score: "لم ترصد بعد",
+                        attendance: "0",
+                        fees: "غير مدفوع",
+                        feedback: "في انتظار تقييم الإشراف"
+                    };
+
+                    let scoreStyle = "";
+                    if (data.score !== "لم ترصد") {
+                        scoreStyle = "color:var(--primary-color); font-size:16px; font-weight:bold;";
+                    }
+
+                    let feesBadge = data.fees === "مدفوع" ? "<span style='color:green; font-weight:bold;'>مدفوع ✔</span>" :
+                        data.fees === "إعفاء" ? "<span style='color:blue; font-weight:bold;'>إعفاء 🌟</span>" :
+                        "<span style='color:red; font-weight:bold;'>غير مدفوع ❌</span>";
+
+                    monthsRows += `
+                        <tr>
+                            <td style="font-weight:bold; color:var(--primary-color);">${m}</td>
+                            <td style="${scoreStyle}">${data.score}</td>
+                            <td style="font-weight:bold;">${data.attendance || 0} أيام</td>
+                            <td>${feesBadge}</td>
+                            <td style="font-style:italic; color:#555; text-align:right;">${data.feedback}</td>
+                        </tr>
+                    `;
+                });
+
+                resultArea.innerHTML = `
+                    <div class="result-card">
+                        <h3>أهلاً بك يا بطل التاريخ والجغرافيا: ${student.name} 👋</h3>
+                        <p style="color: #444; font-weight: 500;">الصف الدراسي: <span style="color:var(--accent-color); font-weight:bold;">${getGradeText(student.grade)}</span></p>
+                        <p>إليك السجل التعليمي والمالي الشامل المعتمد من الأستاذ ابراهيم حسن سعد وإدارته:</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الشهر الدراسى</th>
+                                    <th>درجة اختبار ${sub}</th>
+                                    <th>أيام الغياب</th>
+                                    <th>المصاريف</th>
+                                    <th>ملاحظات وتوجيهات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${monthsRows}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else {
+                resultArea.innerHTML = `<div style="margin-top:15px; padding:18px; background:#fff0f1; border-right:5px solid #e63946; border-radius:6px;">
+                    <p style="color:#e63946; margin:0; font-weight:bold;">عذراً، هذا الاسم غير متواجد بسجلاتنا حتى الآن!</p>
+                    <p style="font-size:14px; color:#555; margin:8px 0 0 0;">يرجى تزويد إدارة الأستاذ ابراهيم حسن سعد باسمك لتسكينك في المجموعة الصحيحة والبدء في رفع تقاريرك.</p>
+                </div>`;
+            }
+        }
+    </script>
+</body>
+
+</html>
